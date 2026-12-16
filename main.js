@@ -255,7 +255,15 @@ let server = Bun.serve({
         },
 
         "/:playlist/:file": async req => {
-            return new Response(Bun.file(`music/${sanitize(req.params.playlist)}/${sanitize(req.params.file)}`), { headers: { "Content-Disposition": "attachment" } });
+            let headers = {};
+            if (new URL(req.url).searchParams.get("ios-workaround")) {
+                headers = {
+                    "Content-Disposition": "attachment; filename=\"audio.mp3\"",
+                    "Content-Type": "application/octet-stream"
+                }
+            }
+
+            return new Response(Bun.file(`music/${sanitize(req.params.playlist)}/${sanitize(req.params.file)}`), { headers });
         }
     },
 
