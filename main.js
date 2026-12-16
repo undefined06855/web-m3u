@@ -255,7 +255,7 @@ let server = Bun.serve({
         },
 
         "/:playlist/:file": async req => {
-            return new Response(Bun.file(`music/${sanitize(req.params.playlist)}/${sanitize(req.params.file)}`));
+            return new Response(Bun.file(`music/${sanitize(req.params.playlist)}/${sanitize(req.params.file)}`), { headers: { "Content-Disposition": "attachment" } });
         }
     },
 
