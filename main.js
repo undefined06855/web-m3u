@@ -257,6 +257,7 @@ let server = Bun.serve({
         "/:playlist/:file": async req => {
             let headers = {};
             if (new URL(req.url).searchParams.get("ios-workaround")) {
+                console.log("workaround");
                 headers = {
                     "Content-Disposition": "attachment; filename=\"audio.mp3\"",
                     "Content-Type": "application/octet-stream"
